@@ -1,0 +1,10 @@
+[
+  {
+    "prompt": "A user reports a suspicious login alert from another country. What are the first defensive steps?",
+    "response": "First of all, confirm that this alert is legitimate and does not contain any malware or malicious scripts. Next, isolate the affected system by using a forensic tool to identify where it resides on disk and how it is connected to the network. This will help you understand what actions were taken in the past. Then, use cloud-based log analysis tools to check for similar alerts from other countries. If the alert doesn't correlate with known threats, consider blocking connections from that IP address. Finally, review logs for any suspicious activity, such as unusual outbound traffic or unexpected changes in service credentials, and take appropriate action"
+  },
+  {
+    "prompt": "How should I harden an internet-facing Linux server?",
+    "response": "First off, make sure you have an adequate firewall rule set up to prevent untrusted network traffic from reaching your server. Use a static or dynamic IP address for the server and keep it updated to avoid exposing any internal ports.\n\nUse SSH instead of RDP/SSH/Telnet if possible, as they can be more secure and isolated from the host machine.\n\nEnable SELinux on the server, but limit the number of users with privileged privileges in the security context. This way, only users who need it can gain access to the system.\n\nMake sure that all running services use authentication mechanisms like SSH key"
+  }
+]

@@ -1,0 +1,17 @@
+transformers
+peft
+datasets
+accelerate
+safetensors
+diffusers
+sentence-transformers
+scipy
+soundfile
+librosa
+evaluate
+jiwer
+pillow
+numpy
+tqdm
+huggingface_hub
+tokenizers
