@@ -1,10 +1,11 @@
 {
-  "title": "Aegis agent harness + local web app",
+  "title": "Aegis agent harness + native desktop app",
   "status": "done",
-  "note": "Published: https://github.com/sbdhkfl/aegis-agent-harness @ 1d3bc06 · 124 tests OK · launch with `aegis app`",
+  "note": "Release v0.3.0: https://github.com/sbdhkfl/aegis-agent-harness/releases/tag/v0.3.0 · Aegis-0.3.0-Windows-x64-Portable.exe · 127 tests OK · native window, no browser/IP",
   "repo": "https://github.com/sbdhkfl/aegis-agent-harness",
-  "commit": "1d3bc06e0a4011afff99dad531e01514f30551eb",
-  "version": "0.2.0",
-  "tests": "124 tests, OK (skipped=1)",
-  "launch": "aegis app"
+  "release": "https://github.com/sbdhkfl/aegis-agent-harness/releases/tag/v0.3.0",
+  "asset": "Aegis-0.3.0-Windows-x64-Portable.exe",
+  "version": "0.3.0",
+  "tests": "127 tests, OK (skipped=1)",
+  "launch": "Double-click Aegis-0.3.0-Windows-x64-Portable.exe or run `aegis desktop`"
 }

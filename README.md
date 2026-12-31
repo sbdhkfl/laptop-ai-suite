@@ -105,11 +105,17 @@ The agentic model (#5) pairs with **[Aegis](https://github.com/sbdhkfl/aegis-age
 
 - ReAct loop, workspace-sandboxed file/shell tools, parallel-safe tool batches, subagents, policies/approvals, context compaction, JSONL session persistence and an MCP client.
 - An offline-capable mock provider plus OpenAI-compatible SSE provider via env vars.
-- **`aegis app`** — a polished local browser app bound to `127.0.0.1`, with token auth, streaming chat, tool timeline, plan/context/session sidebar, mode selector, approval modal, session resume, and a mock demo that works with no API key. 124 tests pass (1 Windows symlink test skipped).
+- **Standalone Windows desktop app** — download `Aegis-0.3.0-Windows-x64-Portable.exe` from [GitHub Releases](https://github.com/sbdhkfl/aegis-agent-harness/releases/tag/v0.3.0) and double-click. It opens a native **Aegis Agent** window (no browser, no IP/URL, no Python install needed), with streaming chat, tool timeline, plan/context/session sidebar, mode selector, approval modal, session resume, and an offline mock demo.
+- **`aegis app` / `aegis desktop`** from the Python package for browser mode or the cross-platform native window. 127 tests pass (1 Windows symlink test skipped).
 
-```bash
+```powershell
+# Option 1: download and run the Windows release exe
+.\Aegis-0.3.0-Windows-x64-Portable.exe --mock
+
+# Option 2: install the Python package
 pip install git+https://github.com/sbdhkfl/aegis-agent-harness
-aegis app --mock          # opens the local app UI
+aegis desktop --mock      # native desktop window
+aegis app --mock          # local browser mode
 aegis run "Create hello.txt containing hello" --mock --mode auto-edit
 ```
 
