@@ -1,6 +1,7 @@
 """Fine-tune a tiny BERT intent router on Banking77 (CPU-friendly)."""
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import time
@@ -12,21 +13,41 @@ SLUG = "router-distilbert-tiny"
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--per-class", type=int, default=32)
+    ap.add_argument("--max-steps", type=int, default=0, help="0 = full epochs")
+    ap.add_argument("--threads", type=int, default=8)
+    args = ap.parse_args()
     import torch
     from datasets import load_dataset
     from torch.utils.data import DataLoader
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     seed_everything(42)
-    set_cpu_threads(8)
+    set_cpu_threads(args.threads)
     out_dir = OUT / SLUG
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ds = load_dataset("PolyAI/banking77")
-    train = ds["train"].select(range(min(1800, len(ds["train"]))))
-    test = ds["test"].select(range(min(300, len(ds["test"]))))
-    label_names = train.features["label"].names
-    print("train", len(train), "test", len(test), "labels", len(label_names))
+    label_names = ds["train"].features["label"].names
+    # Banking77 is ordered by label, so select[:1800] only covers 15 of 77 intents!
+    # Build a class-balanced subset that covers every one of the 77 intents.
+    rng = random.Random(42)
+    by_label: dict[int, list[int]] = {}
+    for i, lab in enumerate(ds["train"]["label"]):
+        by_label.setdefault(int(lab), []).append(i)
+    selected: list[int] = []
+    per_class = args.per_class
+    for lab in sorted(by_label):
+        idxs = by_label[lab][:]
+        rng.shuffle(idxs)
+        selected.extend(idxs[:per_class])
+    rng.shuffle(selected)
+    train = ds["train"].select(selected)
+    test = ds["test"]  # full 3,080-example test set
+    print("train", len(train), "test", len(test), "labels", len(label_names),
+          "covered", len({int(x) for x in train["label"]}))
 
     tok = AutoTokenizer.from_pretrained(BASE)
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -46,8 +67,8 @@ def main() -> None:
     t0 = time.time()
     steps = 0
     losses = []
-    max_steps = 90
-    for epoch in range(3):
+    max_steps = args.max_steps
+    for epoch in range(args.epochs):
         for input_ids, attention_mask, labels in train_loader:
             opt.zero_grad(set_to_none=True)
             out = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
@@ -57,10 +78,10 @@ def main() -> None:
             losses.append(float(out.loss.detach()))
             steps += 1
             if steps % 10 == 0 or steps == 1:
-                print(f"[{SLUG}] step {steps} loss={losses[-1]:.3f} elapsed={time.time()-t0:.1f}s", flush=True)
-            if steps >= max_steps:
+                print(f"[{SLUG}] epoch {epoch+1} step {steps} loss={losses[-1]:.3f} elapsed={time.time()-t0:.1f}s", flush=True)
+            if max_steps and steps >= max_steps:
                 break
-        if steps >= max_steps:
+        if max_steps and steps >= max_steps:
             break
 
     # eval
@@ -86,6 +107,8 @@ def main() -> None:
     tok.save_pretrained(out_dir)
     metrics = {"base_model": BASE, "slug": SLUG, "dataset": "PolyAI/banking77",
                "train_rows": len(train), "eval_rows": len(test), "steps": steps,
+               "per_class": per_class, "epochs": args.epochs,
+               "label_coverage": len({int(x) for x in train["label"]}),
                "eval_accuracy": acc, "final_loss": losses[-1], "train_seconds": round(time.time() - t0, 1)}
     log_metrics(SLUG, metrics)
     (out_dir / "training_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")

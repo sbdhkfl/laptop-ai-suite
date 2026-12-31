@@ -35,6 +35,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **final_loss**: 0.3193
 - **train_seconds**: 260.7
 
+## Benchmark comparison
+
+- **Held-out synthetic shape/count/colour captioning (30 images, unseen seeds):** exact match **33.3%** vs base BLIP 0.0%; component accuracy count 33.3%, shape 96.7%, colour 100.0%, background 100.0%.
+- **Top-model reference:** COCO Karpathy test CIDEr — BLIP-2 ViT-g OPT-2.7B 145.8, BLIP (ViT-L) 136.7, BLIP-base reference 131.4 (different dataset/metric from the synthetic local eval).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

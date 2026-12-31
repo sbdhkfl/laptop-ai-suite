@@ -10,3 +10,5 @@ reports/*.log
 reports/*.pid
 reports/progress-server.*
 reports/cloudflared*
+reports/bench_log_*.txt
+reports/pipeline_complete.txt

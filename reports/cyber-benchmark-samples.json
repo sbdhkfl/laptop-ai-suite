@@ -1,0 +1,966 @@
+{
+  "finetuned": [
+    {
+      "id": 0,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 1,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 2,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 3,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 5,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 6,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 7,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 8,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 9,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 10,
+      "pred": "B",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 11,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 12,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 13,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 14,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 15,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 16,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 17,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 18,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 19,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 20,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 21,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 22,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 23,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 24,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 25,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 26,
+      "pred": "D",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 27,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 28,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 29,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 30,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 31,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 32,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 33,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 34,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 35,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 36,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 37,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 38,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 39,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 40,
+      "pred": "D",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 41,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 42,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 43,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 44,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 45,
+      "pred": "C",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 46,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 47,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 48,
+      "pred": "B",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 49,
+      "pred": "D",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 50,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 51,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 52,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 53,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 54,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 55,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 56,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 57,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 58,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 59,
+      "pred": "D",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 60,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 61,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 62,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 63,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 64,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 65,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 66,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 67,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 68,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 69,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 70,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 71,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 72,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 73,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 74,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 75,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 76,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 77,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 78,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 79,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    }
+  ],
+  "base": [
+    {
+      "id": 0,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 1,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 2,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 3,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 5,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 6,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 7,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 8,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 9,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 10,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 11,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 12,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 13,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 14,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 15,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 16,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 17,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 18,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 19,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 20,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 21,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 22,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 23,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 24,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 25,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 26,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 27,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 28,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 29,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 30,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 31,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 32,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 33,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 34,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 35,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 36,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 37,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 38,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 39,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 40,
+      "pred": "D",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 41,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 42,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 43,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 44,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 45,
+      "pred": "D",
+      "solution": "D",
+      "correct": true
+    },
+    {
+      "id": 46,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 47,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 48,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 49,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 50,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 51,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 52,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 53,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 54,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 55,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 56,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 57,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 58,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 59,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 60,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 61,
+      "pred": "B",
+      "solution": "B",
+      "correct": true
+    },
+    {
+      "id": 62,
+      "pred": "C",
+      "solution": "C",
+      "correct": true
+    },
+    {
+      "id": 63,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 64,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 65,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 66,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 67,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 68,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 69,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 70,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 71,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 72,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 73,
+      "pred": "A",
+      "solution": "D",
+      "correct": false
+    },
+    {
+      "id": 74,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 75,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 76,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    },
+    {
+      "id": 77,
+      "pred": "A",
+      "solution": "B",
+      "correct": false
+    },
+    {
+      "id": 78,
+      "pred": "A",
+      "solution": "C",
+      "correct": false
+    },
+    {
+      "id": 79,
+      "pred": "A",
+      "solution": "A",
+      "correct": true
+    }
+  ]
+}

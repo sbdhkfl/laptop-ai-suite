@@ -1,16 +1,16 @@
 Laptop AI Suite — storage measurement (budget: 50 GB)
-Measured on 2026-12-31 before final git push.
+Measured on 2026-12-31 after benchmarks and final publishing.
 
-workspace_all            = 2.61 GB  (scratch project dir: laptop-ai-suite, agent-harness, tools, research extracts)
-laptop_ai_suite          = 2.44 GB  (venv + outputs + reports)
+workspace_all            = 2.68 GB  (scratch project dir: laptop-ai-suite, agent-harness, tools, research extracts)
+laptop_ai_suite          = 2.45 GB  (venv + outputs + reports)
 laptop_ai_suite_outputs  = 1.20 GB  (saved model outputs/adapters)
-agent_harness            = 0.10 GB
+agent_harness            = 0.16 GB
 tools_cloudflared        = 0.05 GB
-hf_cache                 = 8.26 GB  (~/.cache/huggingface downloaded base models/datasets)
-uv_python_cache          = 3.61 GB  (%LOCALAPPDATA%\uv)
+hf_cache                 = 9.41 GB  (~/.cache/huggingface downloaded base models/datasets, incl. LibriSpeech test-clean)
+uv_python_cache          = 3.63 GB  (%LOCALAPPDATA%\uv)
 ------------------------------------------------------------------
-TOTAL project + caches   = 14.48 GB  (28.96% of the 50 GB budget)
-Headroom                 = 35.52 GB
+TOTAL project + caches   = 15.72 GB  (31.4% of the 50 GB budget)
+Headroom                 = 34.28 GB
 
 Published weights also live on Hugging Face under sbdhkfl/*, so the GitHub repositories
 contain only code/docs/small reports and stay small.

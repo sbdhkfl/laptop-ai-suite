@@ -49,7 +49,7 @@
   "router": {
     "repo_id": "sbdhkfl/router-distilbert-tiny",
     "url": "https://huggingface.co/sbdhkfl/router-distilbert-tiny",
-    "seconds": 1.4,
+    "seconds": 20.4,
     "files": [
       "README.md",
       "config.json",

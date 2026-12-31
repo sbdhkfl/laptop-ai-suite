@@ -35,6 +35,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 529.7
 - **framework**: diffusers
 
+## Benchmark comparison
+
+- **CIFAR-10 32×32 unconditional FID:** **303.47** (512 generated vs 2048 test images, DDIM 30 steps).
+- **Top-model reference:** CIFAR-10 FID — EDM 1.97 unconditional (1.79 class-conditional), DDPM 3.17, StyleGAN2-ADA 2.42 class-conditional (different protocols/sample counts/augmentation).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

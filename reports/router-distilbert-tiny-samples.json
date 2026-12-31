@@ -2,7 +2,7 @@
   {
     "text": "How do I locate my card?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I still have not received my new card, I ordered over a week ago.",
@@ -12,7 +12,7 @@
   {
     "text": "I ordered a card but it has not arrived. Help please!",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "Is there a way to know when my card will arrive?",
@@ -37,7 +37,7 @@
   {
     "text": "i have not received my card",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "order_physical_card"
   },
   {
     "text": "still waiting on that card",
@@ -62,7 +62,7 @@
   {
     "text": "I still don't have my card after 2 weeks.  What should I do?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "card_about_to_expire"
   },
   {
     "text": "still waiting on my new card",
@@ -77,7 +77,7 @@
   {
     "text": "I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "card_delivery_estimate"
   },
   {
     "text": "I've been waiting longer than expected for my card.",
@@ -87,7 +87,7 @@
   {
     "text": "Why hasn't my card been delivered?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "Where is my new card? I have been waiting a week!",
@@ -107,12 +107,12 @@
   {
     "text": "Status of the card I ordered.",
     "expected": "card_arrival",
-    "predicted": "card_not_working"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "How long should my new card take to arrive?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I ordered my card 2 weeks ago and it still isn't here? What do I do?",
@@ -132,7 +132,7 @@
   {
     "text": "I think something went wrong with my card delivery as I haven't received it yet.",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I'm still waiting for delivery of my new card, why is it taking so long?",
@@ -142,7 +142,7 @@
   {
     "text": "I ordered a card a week ago, and it's still not here. What do I do?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "i want to track the card you sent",

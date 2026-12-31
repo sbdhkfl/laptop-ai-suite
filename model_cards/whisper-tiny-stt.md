@@ -35,6 +35,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 199
 - **eval_wer_note**: case/punctuation-normalized
 
+## Benchmark comparison
+
+- **LibriSpeech test-clean test[:24] normalized WER:** **3.3%** vs base openai/whisper-tiny 5.7% (lower is better).
+- **Top-model reference:** LibriSpeech test-clean WER — Canary-1B-Flash 1.48%, Parakeet TDT 0.6B v2 1.69%, Whisper large-v2 2.5% (beam+fallback), whisper-tiny base 7.54% on HF card; normalization/decoding differs.
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

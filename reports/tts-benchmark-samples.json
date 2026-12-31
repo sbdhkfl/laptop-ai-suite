@@ -1,0 +1,102 @@
+{
+  "finetuned": [
+    {
+      "reference": "EVERY MAN WHO ENTERED THE TWENTIES HAD HIS OWN TRAINING TRICKS",
+      "asr_hypothesis": "Every man who entered the 20s had his own training tricks.",
+      "wer": 0.09090909090909091,
+      "duration_s": 4.352
+    },
+    {
+      "reference": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+      "asr_hypothesis": "on the general principles.",
+      "wer": 0.6666666666666666,
+      "duration_s": 3.776
+    },
+    {
+      "reference": "I'M HERE BECAUSE THE MATTER IS OF UTMOST IMPORTANCE AND BRANDD IS THE ONE I MUST SEE NOW STAND ASIDE",
+      "asr_hypothesis": "I'm here. Here's the vote most important in brand is the",
+      "wer": 0.75,
+      "duration_s": 5.216
+    },
+    {
+      "reference": "JUST THRUST AND PARRY AND VICTORY TO THE STRONGER",
+      "asr_hypothesis": "just thrust and parry and victory to the stronger.",
+      "wer": 0.0,
+      "duration_s": 4.416
+    },
+    {
+      "reference": "THE TWENTIES",
+      "asr_hypothesis": "the 20s.",
+      "wer": 0.5,
+      "duration_s": 0.864
+    },
+    {
+      "reference": "I ALSO OFFERED TO HELP YOUR BROTHER TO ESCAPE BUT HE WOULD NOT GO",
+      "asr_hypothesis": "I also offer to help your brother.",
+      "wer": 0.5714285714285714,
+      "duration_s": 6.944
+    },
+    {
+      "reference": "WHERE IS MY BROTHER NOW",
+      "asr_hypothesis": "Where's my brother now?",
+      "wer": 0.4,
+      "duration_s": 1.536
+    },
+    {
+      "reference": "NEAR THE FIRE AND THE ORNAMENTS FRED BROUGHT HOME FROM INDIA ON THE MANTEL BOARD",
+      "asr_hypothesis": "near the fire and the ornaments spread brought home from India.",
+      "wer": 0.3333333333333333,
+      "duration_s": 4.288
+    }
+  ],
+  "base": [
+    {
+      "reference": "EVERY MAN WHO ENTERED THE TWENTIES HAD HIS OWN TRAINING TRICKS",
+      "asr_hypothesis": "Every man who entered the 20s had his own training tricks.",
+      "wer": 0.09090909090909091,
+      "duration_s": 3.648
+    },
+    {
+      "reference": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+      "asr_hypothesis": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+      "wer": 0.08333333333333333,
+      "duration_s": 4.704
+    },
+    {
+      "reference": "I'M HERE BECAUSE THE MATTER IS OF UTMOST IMPORTANCE AND BRANDD IS THE ONE I MUST SEE NOW STAND ASIDE",
+      "asr_hypothesis": "I'm here because the matter is of utmost importance, and brand is the one I must see now stand aside.",
+      "wer": 0.05,
+      "duration_s": 6.112
+    },
+    {
+      "reference": "JUST THRUST AND PARRY AND VICTORY TO THE STRONGER",
+      "asr_hypothesis": "just thrust and parian victory to the stronger.",
+      "wer": 0.2222222222222222,
+      "duration_s": 2.976
+    },
+    {
+      "reference": "THE TWENTIES",
+      "asr_hypothesis": "the 20s.",
+      "wer": 0.5,
+      "duration_s": 0.8
+    },
+    {
+      "reference": "I ALSO OFFERED TO HELP YOUR BROTHER TO ESCAPE BUT HE WOULD NOT GO",
+      "asr_hypothesis": "I also offer to help your brother to escape, but he would not go.",
+      "wer": 0.07142857142857142,
+      "duration_s": 3.552
+    },
+    {
+      "reference": "WHERE IS MY BROTHER NOW",
+      "asr_hypothesis": "Where's my brother now?",
+      "wer": 0.4,
+      "duration_s": 1.216
+    },
+    {
+      "reference": "NEAR THE FIRE AND THE ORNAMENTS FRED BROUGHT HOME FROM INDIA ON THE MANTEL BOARD",
+      "asr_hypothesis": "near the fire and the ornaments fret brought home from India on the mantle board.",
+      "wer": 0.13333333333333333,
+      "duration_s": 4.416
+    }
+  ]
+}

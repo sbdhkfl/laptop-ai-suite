@@ -1,0 +1,726 @@
+{
+  "finetuned": [
+    {
+      "seed": 48,
+      "reference": "a picture of three green triangles on a white background",
+      "prediction": "a picture of two green trees on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 49,
+      "reference": "a picture of one green circle on a black background",
+      "prediction": "a picture of two green circles on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 50,
+      "reference": "a picture of three green squares on a black background",
+      "prediction": "a picture of two green squares on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 51,
+      "reference": "a picture of one purple circle on a gray background",
+      "prediction": "a picture of two purple circles on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 52,
+      "reference": "a picture of three red squares on a gray background",
+      "prediction": "a picture of two red squares on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 53,
+      "reference": "a picture of three blue triangles on a black background",
+      "prediction": "a picture of three blue triangles on a black background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 54,
+      "reference": "a picture of two yellow circles on a gray background",
+      "prediction": "a picture of two yellow circles on a gray background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 55,
+      "reference": "a picture of three blue circles on a white background",
+      "prediction": "a picture of two blue circles on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 56,
+      "reference": "a picture of three red triangles on a black background",
+      "prediction": "a picture of three red triangles on a black background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 57,
+      "reference": "a picture of three green circles on a gray background",
+      "prediction": "a picture of two green circles on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 58,
+      "reference": "a picture of three blue triangles on a white background",
+      "prediction": "a picture of two blue triangles on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 59,
+      "reference": "a picture of two red circles on a gray background",
+      "prediction": "a picture of two red circles on a gray background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 60,
+      "reference": "a picture of one green square on a gray background",
+      "prediction": "a picture of two green squares on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 61,
+      "reference": "a picture of one blue square on a gray background",
+      "prediction": "a picture of two blue squares on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 62,
+      "reference": "a picture of one blue triangle on a white background",
+      "prediction": "a picture of two blue triangles on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 63,
+      "reference": "a picture of two yellow squares on a black background",
+      "prediction": "a picture of two yellow squares on a black background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 64,
+      "reference": "a picture of three red squares on a gray background",
+      "prediction": "a picture of two red squares on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 65,
+      "reference": "a picture of three green squares on a black background",
+      "prediction": "a picture of two green squares on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 66,
+      "reference": "a picture of one green circle on a black background",
+      "prediction": "a picture of two green circles on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 67,
+      "reference": "a picture of two red circles on a black background",
+      "prediction": "a picture of two red circles on a black background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 68,
+      "reference": "a picture of three yellow triangles on a gray background",
+      "prediction": "a picture of two yellow triangles on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 69,
+      "reference": "a picture of one red triangle on a white background",
+      "prediction": "a picture of two red triangles on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 70,
+      "reference": "a picture of two green circles on a gray background",
+      "prediction": "a picture of two green circles on a gray background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 71,
+      "reference": "a picture of one purple square on a gray background",
+      "prediction": "a picture of two purple squares on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 72,
+      "reference": "a picture of one purple circle on a gray background",
+      "prediction": "a picture of two purple circles on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 73,
+      "reference": "a picture of two red squares on a gray background",
+      "prediction": "a picture of two red squares on a gray background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 74,
+      "reference": "a picture of two purple triangles on a white background",
+      "prediction": "a picture of two purple triangles on a white background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 75,
+      "reference": "a picture of two purple squares on a black background",
+      "prediction": "a picture of two purple squares on a black background",
+      "exact": true,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 76,
+      "reference": "a picture of one yellow square on a black background",
+      "prediction": "a picture of two yellow squares on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 77,
+      "reference": "a picture of one green square on a white background",
+      "prediction": "a picture of two green squares on a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    }
+  ],
+  "base": [
+    {
+      "seed": 48,
+      "reference": "a picture of three green triangles on a white background",
+      "prediction": "a green mountain logo",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 49,
+      "reference": "a picture of one green circle on a black background",
+      "prediction": "a green dot on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 50,
+      "reference": "a picture of three green squares on a black background",
+      "prediction": "a green cross logo on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 51,
+      "reference": "a picture of one purple circle on a gray background",
+      "prediction": "a purple circle with a white dot on it",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 52,
+      "reference": "a picture of three red squares on a gray background",
+      "prediction": "the red cross logo",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 53,
+      "reference": "a picture of three blue triangles on a black background",
+      "prediction": "a blue triangle with a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 54,
+      "reference": "a picture of two yellow circles on a gray background",
+      "prediction": "two yellow circles on a gray background",
+      "exact": false,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 55,
+      "reference": "a picture of three blue circles on a white background",
+      "prediction": "a blue cloud icon",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 56,
+      "reference": "a picture of three red triangles on a black background",
+      "prediction": "the logo for the new red triangle",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 57,
+      "reference": "a picture of three green circles on a gray background",
+      "prediction": "a green dot on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 58,
+      "reference": "a picture of three blue triangles on a white background",
+      "prediction": "the logo for the company",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": false,
+        "background": false
+      }
+    },
+    {
+      "seed": 59,
+      "reference": "a picture of two red circles on a gray background",
+      "prediction": "a red dot on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 60,
+      "reference": "a picture of one green square on a gray background",
+      "prediction": "a green square with a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 61,
+      "reference": "a picture of one blue square on a gray background",
+      "prediction": "a blue square with a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 62,
+      "reference": "a picture of one blue triangle on a white background",
+      "prediction": "a blue triangle with a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 63,
+      "reference": "a picture of two yellow squares on a black background",
+      "prediction": "a yellow square with a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 64,
+      "reference": "a picture of three red squares on a gray background",
+      "prediction": "the red cross logo",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 65,
+      "reference": "a picture of three green squares on a black background",
+      "prediction": "a green recal on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 66,
+      "reference": "a picture of one green circle on a black background",
+      "prediction": "a green dot on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 67,
+      "reference": "a picture of two red circles on a black background",
+      "prediction": "two red circles on a black background",
+      "exact": false,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 68,
+      "reference": "a picture of three yellow triangles on a gray background",
+      "prediction": "a yellow triangle with two smaller triangles",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 69,
+      "reference": "a picture of one red triangle on a white background",
+      "prediction": "the logo for the new york school of medicine",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": false,
+        "background": false
+      }
+    },
+    {
+      "seed": 70,
+      "reference": "a picture of two green circles on a gray background",
+      "prediction": "a green dot on a gray background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 71,
+      "reference": "a picture of one purple square on a gray background",
+      "prediction": "a purple square with a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 72,
+      "reference": "a picture of one purple circle on a gray background",
+      "prediction": "a purple circle with a white dot on it",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 73,
+      "reference": "a picture of two red squares on a gray background",
+      "prediction": "a red square with a white square on it",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 74,
+      "reference": "a picture of two purple triangles on a white background",
+      "prediction": "the logo for the new website",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": false,
+        "color": false,
+        "background": false
+      }
+    },
+    {
+      "seed": 75,
+      "reference": "a picture of two purple squares on a black background",
+      "prediction": "a purple square with two squares on it",
+      "exact": false,
+      "components": {
+        "count": true,
+        "shape": true,
+        "color": true,
+        "background": false
+      }
+    },
+    {
+      "seed": 76,
+      "reference": "a picture of one yellow square on a black background",
+      "prediction": "a yellow square on a black background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    },
+    {
+      "seed": 77,
+      "reference": "a picture of one green square on a white background",
+      "prediction": "a green square with a white background",
+      "exact": false,
+      "components": {
+        "count": false,
+        "shape": true,
+        "color": true,
+        "background": true
+      }
+    }
+  ]
+}

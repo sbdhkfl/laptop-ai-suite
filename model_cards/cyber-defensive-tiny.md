@@ -36,6 +36,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 339.4
 - **train_rows**: 33
 
+## Benchmark comparison
+
+- **CyberMetric-80 (80 MCQ, zero-shot):** **48.8%** (39/80) vs base Qwen2.5-0.5B-Instruct 31.2%.
+- **Top-model reference:** GPT-4o / GPT-4-turbo **96.25%**, Mixtral-8x7B-Instruct 92.50% on CyberMetric-80 (CyberMetric paper, https://arxiv.org/abs/2402.07688). Tiny demo-scale adapter; gap is large.
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

@@ -28,20 +28,22 @@ Every artifact is published under **[huggingface.co/sbdhkfl](https://huggingface
 
 ## Results at a glance
 
-Full report: [`reports/EVALUATION.md`](reports/EVALUATION.md), raw metrics [`reports/metrics.json`](reports/metrics.json), generated cards [`model_cards/`](model_cards/).
+Full reports: [`reports/EVALUATION.md`](reports/EVALUATION.md), [`reports/BENCHMARKS.md`](reports/BENCHMARKS.md) (our scores compared with top-model published numbers), raw metrics [`reports/metrics.json`](reports/metrics.json) & [`reports/benchmarks.json`](reports/benchmarks.json), generated cards [`model_cards/`](model_cards/).
 
-| Model | Headline result |
+| Model | Headline benchmark result |
 |---|---|
-| `router-distilbert-tiny` | **93.0%** intent accuracy (300-example Banking77 test split) |
-| `whisper-tiny-stt` | **4.76% normalized WER** on 4 held-out LibriSpeech dummy utterances |
-| `embed-minilm-tiny` | **4/4** top-1 on small domain retrieval demo; final loss 0.200 |
-| `code-qwen-tiny` | final loss 0.482; both shown samples produced correct Python |
-| `math-qwen-tiny` | final loss 0.089; solved shown GSM8K-style question step by step |
-| `agentic-qwen-tiny` | final loss 0.874; emits `<tool_call>{...}</tool_call>` after 32 agentic-only steps |
-| `cyber-defensive-tiny` | final loss 3.685; defensive answers, refusals retained (not abliterated) |
-| `tts-speecht5-tiny` | final loss 0.901; generated 7.26 s audio sample |
-| `vision-blip-tiny` | final loss 0.319; correct shape/colour/background, count sometimes off |
-| `image-tiny-diffusion` | final loss 0.107; 32×32 blurred samples from 702k-param UNet |
+| `router-distilbert-tiny` | **76.0%** accuracy / 0.748 macro-F1 on the full Banking77 test set (3,080 examples, 77 intents) after fixing the label-order training bug and retraining class-balanced |
+| `whisper-tiny-stt` | see [`reports/BENCHMARKS.md`](reports/BENCHMARKS.md) for LibriSpeech test-clean test[:24] WER vs base whisper-tiny |
+| `embed-minilm-tiny` | Spearman **0.818** on STSBenchmark test (1,379 pairs; base MiniLM 0.820) |
+| `code-qwen-tiny` | **0/12 pass@1** on held-out HumanEval 64–75 (base 0/12 under same prompt; demo-scale LoRA) |
+| `math-qwen-tiny` | **8.3%** (1/12) exact match on GSM8K test[:12] (base 8.3%) |
+| `agentic-qwen-tiny` | Local 12-prompt eval: parse **91.7%**, tool name **50.0%**, exact call **33.3%** (base 8.3%/8.3%/0%) |
+| `cyber-defensive-tiny` | **48.8%** (39/80) on CyberMetric-80 vs base 31.3%; defensive-only, refusals retained (not abliterated) |
+| `tts-speecht5-tiny` | Round-trip WER **41.4%** on 8 held-out sentences vs base SpeechT5 19.4% (24-step fine-tune degraded it) |
+| `vision-blip-tiny` | Held-out 30 synthetic images: exact caption **33.3%** (base 0%); shape 96.7%, colour 100%, background 100%, count 33.3% |
+| `image-tiny-diffusion` | CIFAR-10 32×32 FID **303.47** (512 generated vs 2,048 test images; educational demo) |
+
+**Benchmark caveats:** these are demo-scale models evaluated on local/subset protocols; top-model reference numbers in [`reports/BENCHMARKS.md`](reports/BENCHMARKS.md) come from published papers/leaderboards and are not directly apples-to-apples. See that report for exact protocols, sources, and failures/regressions (including the router fix and TTS regression).
 
 Total pure CPU training time across all 10 models: roughly **60 minutes** on the laptop.
 
@@ -62,7 +64,8 @@ suite/
   train_vision.py      BLIP LoRA captioner (synthetic shapes dataset)
   train_whisper.py     Whisper-tiny STT fine-tune
   train_tts.py         SpeechT5 fine-tune + HiFi-GAN sample synthesis
-  make_cards.py        generates model cards from metrics/samples
+  benchmark_all.py     reproducible local benchmark suite + published top-model comparison data
+  make_cards.py        generates model cards from metrics/samples/benchmarks
   upload_hf.py         creates HF repos and uploads model folders
 outputs/               trained weights/adapters + logs
 reports/               metrics.json, qualitative samples, sample images/audio
@@ -88,6 +91,9 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 .\.venv\Scripts\python.exe -m suite.make_cards
 .\.venv\Scripts\python.exe -m suite.upload_hf
+
+# benchmarks (CPU; subset sizes are configurable)
+.\.venv\Scripts\python.exe -m suite.benchmark_all --tasks all
 ```
 
 All scripts default to CPU, fix random seeds, and log metrics to `reports/metrics.json`.
@@ -121,7 +127,7 @@ aegis run "Create hello.txt containing hello" --mock --mode auto-edit
 
 ## Storage footprint
 
-The entire project — workspace, generated weights, and local Hugging Face cache — was kept under **10 GB** during development, far below the 50 GB budget (`reports/storage_report.txt` records the final measurement). Published weights live on the Hub, so the GitHub repo stays tiny.
+The entire project — workspace, generated weights, and local Hugging Face cache — is kept far below the **50 GB** budget (`reports/storage_report.txt` records the latest measurement; it was ~15 GB after training and benchmark downloads). Published weights live on the Hub, so the GitHub repo stays tiny.
 
 ## Safety & licensing
 

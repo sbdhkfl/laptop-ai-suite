@@ -36,6 +36,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 562.3
 - **train_rows**: 64
 
+## Benchmark comparison
+
+- **HumanEval held-out problems (indices 64-88, 25 not in training):** **0.0%** pass@1 (0/12) vs base Qwen2.5-Coder-0.5B-Instruct 0.0%.
+- **Top-model reference:** HumanEval full-set pass@1 — Qwen2.5-Coder-32B-Instruct 92.7, Claude 3.5 Sonnet 92.0%, GPT-4o 90.2, Llama 3.1 405B 89.0 (different subset/protocol).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

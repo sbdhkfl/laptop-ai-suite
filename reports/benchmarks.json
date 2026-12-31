@@ -1,0 +1,141 @@
+{
+  "router": {
+    "benchmark": "Banking77 full test set (3,080 utterances, 77 intents)",
+    "metric": "accuracy / macro-F1",
+    "n": 3080,
+    "accuracy": 0.7600649350649351,
+    "macro_f1": 0.7476621269027846,
+    "accuracy_first_300": 0.7866666666666666,
+    "base_model": "distilbert-base-uncased",
+    "source": "https://huggingface.co/datasets/PolyAI/banking77",
+    "wall_seconds": 99.9,
+    "logged_at": "2026-12-31T21:07:09Z"
+  },
+  "embed": {
+    "benchmark": "STSBenchmark STS test split (1,379 pairs)",
+    "metric": "Spearman correlation of cosine similarity vs human score",
+    "n": 1379,
+    "finetuned_spearman": 0.8178803972573914,
+    "base_spearman": 0.8203246731235654,
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "source": "https://huggingface.co/datasets/mteb/stsbenchmark-sts",
+    "wall_seconds": 29.9,
+    "logged_at": "2026-12-31T20:43:57Z"
+  },
+  "cyber": {
+    "benchmark": "CyberMetric-80-v1 (80 multiple-choice questions)",
+    "metric": "accuracy (zero-shot, letter log-likelihood)",
+    "n": 80,
+    "finetuned_accuracy": 0.4875,
+    "finetuned_correct": 39,
+    "base_accuracy": 0.3125,
+    "base_correct": 25,
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "https://huggingface.co/datasets/tihanyin/CyberMetric",
+    "wall_seconds": 254.5,
+    "logged_at": "2026-12-31T20:48:55Z"
+  },
+  "agentic": {
+    "benchmark": "Aegis held-out tool-call eval (12 prompts; local synthetic)",
+    "metric": "tool-call parse rate / tool-name accuracy / exact-call accuracy",
+    "n": 12,
+    "finetuned_parse_rate": 0.9166666666666666,
+    "finetuned_tool_accuracy": 0.5,
+    "finetuned_call_accuracy": 0.3333333333333333,
+    "base_parse_rate": 0.08333333333333333,
+    "base_tool_accuracy": 0.08333333333333333,
+    "base_call_accuracy": 0.0,
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "local held-out eval (prompts authored for this benchmark)",
+    "wall_seconds": 170.7,
+    "logged_at": "2026-12-31T20:51:46Z"
+  },
+  "vision": {
+    "benchmark": "Synthetic shape-count-colour captioning, held-out seeds 48-77 (30 images)",
+    "metric": "exact caption match and per-component accuracy",
+    "n": 30,
+    "finetuned": {
+      "exact_match": 0.3333333333333333,
+      "count_acc": 0.3333333333333333,
+      "shape_acc": 0.9666666666666667,
+      "color_acc": 1.0,
+      "background_acc": 1.0
+    },
+    "base": {
+      "exact_match": 0.0,
+      "count_acc": 0.1,
+      "shape_acc": 0.5333333333333333,
+      "color_acc": 0.9,
+      "background_acc": 0.4666666666666667
+    },
+    "base_model": "Salesforce/blip-image-captioning-base",
+    "source": "local held-out split (train used seeds 0-47)",
+    "wall_seconds": 118.2,
+    "logged_at": "2026-12-31T21:09:07Z"
+  },
+  "tts": {
+    "benchmark": "Held-out LibriSpeech dummy utterances (8 unseen sentences) — TTS -> Whisper-tiny ASR round-trip",
+    "metric": "normalized word error rate (lower is better) / mean duration",
+    "n": 8,
+    "finetuned_wer": 0.4140422077922078,
+    "base_speecht5_wer": 0.1939033189033189,
+    "finetuned_mean_duration_s": 3.9240000000000004,
+    "base_mean_duration_s": 3.4280000000000004,
+    "asr_judge": "openai/whisper-tiny (base, greedy)",
+    "base_model": "microsoft/speecht5_tts",
+    "vocoder": "microsoft/speecht5_hifigan",
+    "source": "hf-internal-testing/librispeech_asr_dummy held-out split",
+    "wall_seconds": 159.5,
+    "logged_at": "2026-12-31T21:11:47Z"
+  },
+  "code": {
+    "benchmark": "HumanEval held-out test problems 64-75 (not in training set 0-63)",
+    "metric": "pass@1 (greedy, unit tests executed)",
+    "n": 12,
+    "finetuned_pass1": 0.0,
+    "finetuned_passed": 0,
+    "base_pass1": 0.0,
+    "base_passed": 0,
+    "base_model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "source": "https://huggingface.co/datasets/openai/openai_humaneval",
+    "wall_seconds": 287.9,
+    "logged_at": "2026-12-31T21:46:40Z"
+  },
+  "math": {
+    "benchmark": "GSM8K test[:12]",
+    "metric": "exact-match accuracy on final numeric answer (greedy)",
+    "n": 12,
+    "finetuned_accuracy": 0.08333333333333333,
+    "finetuned_correct": 1,
+    "base_accuracy": 0.08333333333333333,
+    "base_correct": 1,
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "source": "https://huggingface.co/datasets/openai/gsm8k",
+    "wall_seconds": 183.5,
+    "logged_at": "2026-12-31T21:49:44Z"
+  },
+  "diffusion": {
+    "benchmark": "CIFAR-10 32x32 unconditional FID (512 generated vs 2048 test images)",
+    "metric": "FID (InceptionV3 pool3, torchmetrics feature=2048)",
+    "n_generated": 512,
+    "n_real": 2048,
+    "fid": 303.47216796875,
+    "sampler": "DDIM 30 steps, squared-cosine schedule",
+    "gen_seconds": 679.6,
+    "base_model": "from-scratch tiny UNet (702,499 params; 3 epochs on 2,048 CIFAR-10 train images)",
+    "source": "https://huggingface.co/datasets/uoft-cs/cifar10",
+    "wall_seconds": 691.1,
+    "logged_at": "2026-12-31T22:08:24Z"
+  },
+  "whisper": {
+    "benchmark": "LibriSpeech test-clean test[:24] (whisper-normalized WER, lowercase punctuation-stripped)",
+    "metric": "normalized WER (lower is better)",
+    "n": 24,
+    "finetuned_wer": 0.033454430407202085,
+    "base_whisper_tiny_wer": 0.05660195807434495,
+    "base_model": "openai/whisper-tiny",
+    "source": "https://huggingface.co/datasets/AudioLLMs/librispeech_test_clean (LibriSpeech test-clean, first rows)",
+    "wall_seconds": 46.1,
+    "logged_at": "2026-12-31T22:09:11Z"
+  }
+}

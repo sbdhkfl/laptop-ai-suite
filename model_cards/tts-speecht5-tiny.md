@@ -34,6 +34,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **sample_seconds**: 7.26
 - **train_seconds**: 230.4
 
+## Benchmark comparison
+
+- **Held-out LibriSpeech-dummy TTS -> Whisper-tiny ASR round-trip WER (8 sentences):** **41.4%** vs base SpeechT5 19.4% (lower is better; the 24-step demo fine-tune is worse than base).
+- **Top-model reference:** MOS on LibriTTS/LJSpeech — SpeechT5 paper 3.65, VITS 4.43, StyleTTS 2 4.15; TTS Arena V2 Elo top (Aurora) 1694, Kokoro v1.0 1477. Different subjective/objective metric; listen before use.
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

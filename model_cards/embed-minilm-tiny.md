@@ -34,6 +34,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **eval_top1_accuracy**: 1
 - **train_seconds**: 138.1
 
+## Benchmark comparison
+
+- **STSBenchmark STS test split (1,379 pairs):** Spearman **0.818** vs base all-MiniLM-L6-v2 0.820.
+- **Top-model reference:** MTEB Eng v2 mean task score — Qwen3-Embedding-8B 75.22, Gemini Embedding 73.30, NV-Embed-v2 69.81; base all-MiniLM-L6-v2 56.26 on the older 56-task MTEB (different MTEB versions/metric; our NLI fine-tune slightly lowers STS-B vs base).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

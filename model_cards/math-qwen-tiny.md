@@ -36,6 +36,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 556.5
 - **train_rows**: 64
 
+## Benchmark comparison
+
+- **GSM8K test[:12], greedy exact final answer:** **8.3%** (1/12) vs base Qwen2.5-0.5B-Instruct 8.3%.
+- **Top-model reference:** GSM8K — Llama 3.1 405B Instruct 96.8, Claude 3.5 Sonnet 96.4%, Qwen2.5-72B-Instruct 95.8 (different subset/prompting/protocol).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

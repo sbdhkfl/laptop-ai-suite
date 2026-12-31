@@ -37,6 +37,12 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 - **train_seconds**: 401.9
 - **train_rows**: 40
 
+## Benchmark comparison
+
+- **Local held-out tool-call eval (12 prompts):** parse 91.7%, tool name 50.0%, exact call 33.3%; base Qwen2.5-0.5B-Instruct 8.3%/8.3%/0.0%.
+- **Top-model reference:** BFCL V4 overall accuracy (different benchmark/protocol) — Claude-Opus-4-5 77.47%, Claude-Sonnet-4-5 73.24%, Gemini-3-Pro-Preview 72.51% (https://gorilla.cs.berkeley.edu/leaderboard.html).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
+
 ## Usage
 
 ```python

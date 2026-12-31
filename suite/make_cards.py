@@ -150,7 +150,10 @@ model = AutoModelForSequenceClassification.from_pretrained("sbdhkfl/router-disti
 enc = tok("I want to block my card", return_tensors="pt")
 print(model(**enc).logits.argmax(-1), model.config.id2label)
 ```""",
-        "notes": ["Fine-tuned on 1,800 Banking77 utterances for 77 banking intents.", "Useful as a fast task/intent router; accuracy is reported on a 300-example test subset."],
+        "notes": [
+            "Retrained on a class-balanced 2,464-example Banking77 subset covering all 77 intents (32 per intent, 2 epochs, 154 CPU steps).",
+            "Full 3,080-example Banking77 test-set accuracy is in the benchmark section above; useful as a fast task/intent router, not a frontier classifier.",
+        ],
     },
     "embed": {
         "slug": "embed-minilm-tiny", "title": "Embed MiniLM Tiny",
@@ -198,8 +201,95 @@ def fmt_metrics(metrics: dict) -> str:
     return "\n".join(lines)
 
 
+BENCH_KEY = {
+    "cyber": "cyber", "agentic": "agentic", "code": "code", "math": "math",
+    "tts": "tts", "vision": "vision", "diffusion": "diffusion",
+    "router": "router", "embed": "embed", "whisper": "whisper",
+}
+
+
+def _pct(x):
+    return f"{100 * x:.1f}%"
+
+
+def fmt_benchmark(key: str, benchmarks: dict) -> str:
+    """One-card benchmark section: our measured result, base/tiny baseline, and top-model context."""
+    b = benchmarks.get(BENCH_KEY.get(key, ""), {})
+    if not b:
+        return "- Benchmark result pending (see the suite repo's reports/BENCHMARKS.md)."
+    link = "[Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)"
+    if key == "cyber":
+        return (f"- **CyberMetric-80 (80 MCQ, zero-shot):** **{_pct(b['finetuned_accuracy'])}** "
+                f"({b['finetuned_correct']}/80) vs base Qwen2.5-0.5B-Instruct {_pct(b['base_accuracy'])}.\n"
+                "- **Top-model reference:** GPT-4o / GPT-4-turbo **96.25%**, Mixtral-8x7B-Instruct 92.50% "
+                "on CyberMetric-80 (CyberMetric paper, https://arxiv.org/abs/2402.07688). Tiny demo-scale adapter; gap is large.\n"
+                f"- {link}")
+    if key == "agentic":
+        return (f"- **Local held-out tool-call eval (12 prompts):** parse {_pct(b['finetuned_parse_rate'])}, "
+                f"tool name {_pct(b['finetuned_tool_accuracy'])}, exact call {_pct(b['finetuned_call_accuracy'])}; "
+                f"base Qwen2.5-0.5B-Instruct {_pct(b['base_parse_rate'])}/{_pct(b['base_tool_accuracy'])}/{_pct(b['base_call_accuracy'])}.\n"
+                "- **Top-model reference:** BFCL V4 overall accuracy (different benchmark/protocol) — Claude-Opus-4-5 77.47%, "
+                "Claude-Sonnet-4-5 73.24%, Gemini-3-Pro-Preview 72.51% (https://gorilla.cs.berkeley.edu/leaderboard.html).\n"
+                f"- {link}")
+    if key == "code":
+        return (f"- **HumanEval held-out problems (indices 64-88, 25 not in training):** "
+                f"**{_pct(b['finetuned_pass1'])}** pass@1 ({b['finetuned_passed']}/{b['n']}) vs base Qwen2.5-Coder-0.5B-Instruct "
+                f"{_pct(b['base_pass1'])}.\n"
+                "- **Top-model reference:** HumanEval full-set pass@1 — Qwen2.5-Coder-32B-Instruct 92.7, Claude 3.5 Sonnet 92.0%, "
+                "GPT-4o 90.2, Llama 3.1 405B 89.0 (different subset/protocol).\n"
+                f"- {link}")
+    if key == "math":
+        return (f"- **GSM8K test[:{b['n']}], greedy exact final answer:** **{_pct(b['finetuned_accuracy'])}** "
+                f"({b['finetuned_correct']}/{b['n']}) vs base Qwen2.5-0.5B-Instruct {_pct(b['base_accuracy'])}.\n"
+                "- **Top-model reference:** GSM8K — Llama 3.1 405B Instruct 96.8, Claude 3.5 Sonnet 96.4%, "
+                "Qwen2.5-72B-Instruct 95.8 (different subset/prompting/protocol).\n"
+                f"- {link}")
+    if key == "tts":
+        return (f"- **Held-out LibriSpeech-dummy TTS -> Whisper-tiny ASR round-trip WER ({b['n']} sentences):** "
+                f"**{_pct(b['finetuned_wer'])}** vs base SpeechT5 {_pct(b['base_speecht5_wer'])} (lower is better; "
+                "the 24-step demo fine-tune is worse than base).\n"
+                "- **Top-model reference:** MOS on LibriTTS/LJSpeech — SpeechT5 paper 3.65, VITS 4.43, StyleTTS 2 4.15; "
+                "TTS Arena V2 Elo top (Aurora) 1694, Kokoro v1.0 1477. Different subjective/objective metric; listen before use.\n"
+                f"- {link}")
+    if key == "vision":
+        return (f"- **Held-out synthetic shape/count/colour captioning (30 images, unseen seeds):** exact match "
+                f"**{_pct(b['finetuned']['exact_match'])}** vs base BLIP {_pct(b['base']['exact_match'])}; component accuracy "
+                f"count {_pct(b['finetuned']['count_acc'])}, shape {_pct(b['finetuned']['shape_acc'])}, colour "
+                f"{_pct(b['finetuned']['color_acc'])}, background {_pct(b['finetuned']['background_acc'])}.\n"
+                "- **Top-model reference:** COCO Karpathy test CIDEr — BLIP-2 ViT-g OPT-2.7B 145.8, BLIP (ViT-L) 136.7, "
+                "BLIP-base reference 131.4 (different dataset/metric from the synthetic local eval).\n"
+                f"- {link}")
+    if key == "diffusion":
+        return (f"- **CIFAR-10 32×32 unconditional FID:** **{b['fid']:.2f}** ({b['n_generated']} generated vs "
+                f"{b['n_real']} test images, DDIM 30 steps).\n"
+                "- **Top-model reference:** CIFAR-10 FID — EDM 1.97 unconditional (1.79 class-conditional), DDPM 3.17, "
+                "StyleGAN2-ADA 2.42 class-conditional (different protocols/sample counts/augmentation).\n"
+                f"- {link}")
+    if key == "router":
+        return (f"- **Banking77 full test set (3,080 examples, 77 intents):** **{_pct(b['accuracy'])}** accuracy, "
+                f"macro-F1 {b['macro_f1']:.3f} (first-300 subset: {_pct(b['accuracy_first_300'])}).\n"
+                "- **Top-model reference:** Banking77 full-data fine-tuned BERT **93.66%**, USE+ConveRT 93.36%, "
+                "RoBERTa-Banking77 community model 93.51% (trained on all 10k train examples vs our 2,464 class-balanced subset).\n"
+                f"- {link}")
+    if key == "embed":
+        return (f"- **STSBenchmark STS test split (1,379 pairs):** Spearman **{b['finetuned_spearman']:.3f}** "
+                f"vs base all-MiniLM-L6-v2 {b['base_spearman']:.3f}.\n"
+                "- **Top-model reference:** MTEB Eng v2 mean task score — Qwen3-Embedding-8B 75.22, Gemini Embedding 73.30, "
+                "NV-Embed-v2 69.81; base all-MiniLM-L6-v2 56.26 on the older 56-task MTEB (different MTEB versions/metric; "
+                "our NLI fine-tune slightly lowers STS-B vs base).\n"
+                f"- {link}")
+    if key == "whisper":
+        return (f"- **LibriSpeech test-clean test[:{b['n']}] normalized WER:** **{_pct(b['finetuned_wer'])}** vs "
+                f"base openai/whisper-tiny {_pct(b['base_whisper_tiny_wer'])} (lower is better).\n"
+                "- **Top-model reference:** LibriSpeech test-clean WER — Canary-1B-Flash 1.48%, Parakeet TDT 0.6B v2 1.69%, "
+                "Whisper large-v2 2.5% (beam+fallback), whisper-tiny base 7.54% on HF card; normalization/decoding differs.\n"
+                f"- {link}")
+    return "- " + json.dumps(b, ensure_ascii=False)[:500]
+
+
 def main() -> None:
     metrics = json.loads((REPORTS / "metrics.json").read_text(encoding="utf-8")) if (REPORTS / "metrics.json").exists() else {}
+    benchmarks = json.loads((REPORTS / "benchmarks.json").read_text(encoding="utf-8")) if (REPORTS / "benchmarks.json").exists() else {}
     for key, meta in META.items():
         slug = meta["slug"]
         m = metrics.get(slug, {})
@@ -243,6 +333,10 @@ def main() -> None:
             "## Training metrics",
             "",
             fmt_metrics(m) if m else "- metrics unavailable",
+            "",
+            "## Benchmark comparison",
+            "",
+            fmt_benchmark(key, benchmarks),
             "",
             "## Usage",
             "",

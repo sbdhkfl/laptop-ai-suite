@@ -25,14 +25,23 @@ Part of the [Laptop AI Suite](https://github.com/sbdhkfl/laptop-ai-suite): 10 ti
 
 ## Training metrics
 
-- **base_model**: distilbert/distilbert-base-uncased
+- **base_model**: distilbert-base-uncased
 - **dataset**: PolyAI/banking77
-- **train_rows**: 1800
-- **eval_rows**: 300
-- **steps**: 90
-- **eval_accuracy**: 0.93
-- **final_loss**: 0.2371
-- **train_seconds**: 381.2
+- **train_rows**: 2464
+- **eval_rows**: 3080
+- **steps**: 154
+- **eval_accuracy**: 0.7601
+- **final_loss**: 1.493
+- **train_seconds**: 772.8
+- **per_class**: 32
+- **epochs**: 2
+- **label_coverage**: 77
+
+## Benchmark comparison
+
+- **Banking77 full test set (3,080 examples, 77 intents):** **76.0%** accuracy, macro-F1 0.748 (first-300 subset: 78.7%).
+- **Top-model reference:** Banking77 full-data fine-tuned BERT **93.66%**, USE+ConveRT 93.36%, RoBERTa-Banking77 community model 93.51% (trained on all 10k train examples vs our 2,464 class-balanced subset).
+- [Full benchmark comparison](https://github.com/sbdhkfl/laptop-ai-suite/blob/master/reports/BENCHMARKS.md)
 
 ## Usage
 
@@ -46,8 +55,8 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
 
 ## Notes & limitations
 
-- Fine-tuned on 1,800 Banking77 utterances for 77 banking intents.
-- Useful as a fast task/intent router; accuracy is reported on a 300-example test subset.
+- Retrained on a class-balanced 2,464-example Banking77 subset covering all 77 intents (32 per intent, 2 epochs, 154 CPU steps).
+- Full 3,080-example Banking77 test-set accuracy is in the benchmark section above; useful as a fast task/intent router, not a frontier classifier.
 
 ## Evaluation samples
 
@@ -56,7 +65,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "How do I locate my card?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I still have not received my new card, I ordered over a week ago.",
@@ -66,7 +75,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "I ordered a card but it has not arrived. Help please!",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "Is there a way to know when my card will arrive?",
@@ -91,7 +100,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "i have not received my card",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "order_physical_card"
   },
   {
     "text": "still waiting on that card",
@@ -116,7 +125,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "I still don't have my card after 2 weeks.  What should I do?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "card_about_to_expire"
   },
   {
     "text": "still waiting on my new card",
@@ -131,7 +140,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "card_delivery_estimate"
   },
   {
     "text": "I've been waiting longer than expected for my card.",
@@ -141,7 +150,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "Why hasn't my card been delivered?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "Where is my new card? I have been waiting a week!",
@@ -161,12 +170,12 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "Status of the card I ordered.",
     "expected": "card_arrival",
-    "predicted": "card_not_working"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "How long should my new card take to arrive?",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I ordered my card 2 weeks ago and it still isn't here? What do I do?",
@@ -186,7 +195,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "I think something went wrong with my card delivery as I haven't received it yet.",
     "expected": "card_arrival",
-    "predicted": "card_delivery_estimate"
+    "predicted": "card_arrival"
   },
   {
     "text": "I'm still waiting for delivery of my new card, why is it taking so long?",
@@ -196,7 +205,7 @@ print(model(**enc).logits.argmax(-1), model.config.id2label)
   {
     "text": "I ordered a card a week ago, and it's still not here. What do I do?",
     "expected": "card_arrival",
-    "predicted": "card_arrival"
+    "predicted": "getting_spare_card"
   },
   {
     "text": "i want to track the card you sent",

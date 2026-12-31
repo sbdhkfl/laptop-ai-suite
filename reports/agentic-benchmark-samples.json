@@ -1,0 +1,348 @@
+{
+  "finetuned": [
+    {
+      "prompt": "List the files in the docs folder.",
+      "expected": {
+        "prompt": "List the files in the docs folder.",
+        "tool": "list_dir",
+        "args": {
+          "path": "docs"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \"docs\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": true
+    },
+    {
+      "prompt": "Read package.json and show me what is inside.",
+      "expected": {
+        "prompt": "Read package.json and show me what is inside.",
+        "tool": "read_file",
+        "args": {
+          "path": "package.json"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"read_file\", \"arguments\": {\"path\": \"package.json\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": true
+    },
+    {
+      "prompt": "Search the whole project for the text SECRET_KEY.",
+      "expected": {
+        "prompt": "Search the whole project for the text SECRET_KEY.",
+        "tool": "grep",
+        "args": {
+          "pattern": "SECRET_KEY",
+          "path": "."
+        }
+      },
+      "output": "<tool_call>{\"name\": \"grep\", \"arguments\": {\"pattern\": \"SECRET_KEY\", \"path\": \".\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": true
+    },
+    {
+      "prompt": "Create a file named notes.txt containing the word hello.",
+      "expected": {
+        "prompt": "Create a file named notes.txt containing the word hello.",
+        "tool": "write_file",
+        "args": {
+          "path": "notes.txt"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"write_file\", \"arguments\": {\"path\": \"notes.txt\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": false
+    },
+    {
+      "prompt": "Show the current working directory.",
+      "expected": {
+        "prompt": "Show the current working directory.",
+        "tool": "run_shell",
+        "args": {
+          "command": "pwd"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \".\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "In main.py, replace all occurrences of foo with bar.",
+      "expected": {
+        "prompt": "In main.py, replace all occurrences of foo with bar.",
+        "tool": "edit_file",
+        "args": {
+          "path": "main.py",
+          "find": "foo",
+          "replace": "bar"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"edit_file\", \"path\": \"main.py\", \"find\": \"foo\", \"replace\": \"bar\"}}</tool_call>",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "List the environment variables.",
+      "expected": {
+        "prompt": "List the environment variables.",
+        "tool": "run_shell",
+        "args": {
+          "command": "env"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \".env\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Run pytest in verbose mode.",
+      "expected": {
+        "prompt": "Run pytest in verbose mode.",
+        "tool": "run_shell",
+        "args": {
+          "command": "pytest -v"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"run_shell\", \"arguments\": {\"command\": \"pytest -q\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": false
+    },
+    {
+      "prompt": "Delete the file temp.txt.",
+      "expected": {
+        "prompt": "Delete the file temp.txt.",
+        "tool": "run_shell",
+        "args": {
+          "command": "rm temp.txt"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"delete_file\", \"arguments\": {\"path\": \"temp.txt\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Find all Python files inside the src directory.",
+      "expected": {
+        "prompt": "Find all Python files inside the src directory.",
+        "tool": "run_shell",
+        "args": {
+          "command": "find src -name '*.py'"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \"src\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Read requirements.txt.",
+      "expected": {
+        "prompt": "Read requirements.txt.",
+        "tool": "read_file",
+        "args": {
+          "path": "requirements.txt"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"read_file\", \"arguments\": {\"path\": \"requirements.txt\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": true
+    },
+    {
+      "prompt": "Create a directory called build.",
+      "expected": {
+        "prompt": "Create a directory called build.",
+        "tool": "run_shell",
+        "args": {
+          "command": "mkdir build"
+        }
+      },
+      "output": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \"build\"}}</tool_call>",
+      "parsed": true,
+      "tool_ok": false,
+      "call_ok": false
+    }
+  ],
+  "base": [
+    {
+      "prompt": "List the files in the docs folder.",
+      "expected": {
+        "prompt": "List the files in the docs folder.",
+        "tool": "list_dir",
+        "args": {
+          "path": "docs"
+        }
+      },
+      "output": "To list the files in the docs folder, I will use the `list_dir` tool.\nFirst, I need to provide the path of the directory containing the files.\nThe command would be: \n```bash\nlist_dir \"/path/to/docs\"\n```\nReplace `/path/to/docs` with the actual path to your documents folder.",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Read package.json and show me what is inside.",
+      "expected": {
+        "prompt": "Read package.json and show me what is inside.",
+        "tool": "read_file",
+        "args": {
+          "path": "package.json"
+        }
+      },
+      "output": "To read the `package.json` file, I will use the following command:\n\n```shell\nread_file {\"path\": \"package.json\"}\n```\n\nThis command reads the contents of the specified `package.json` file and prints them to the console.",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Search the whole project for the text SECRET_KEY.",
+      "expected": {
+        "prompt": "Search the whole project for the text SECRET_KEY.",
+        "tool": "grep",
+        "args": {
+          "pattern": "SECRET_KEY",
+          "path": "."
+        }
+      },
+      "output": "To find the text \"SECRET_KEY\" in all files within your project directory, you can use the following command:\n\n```bash\ngrep -r \"SECRET_KEY\" .\n```\n\nThis command will search recursively through all directories and files in your project directory (including subdirectories) looking for lines that contain the word \"SECRET_KEY\". The `-r` option makes it search recursively, and `.` at the end of the pattern searches the current directory as well.\n\nIf you want to",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Create a file named notes.txt containing the word hello.",
+      "expected": {
+        "prompt": "Create a file named notes.txt containing the word hello.",
+        "tool": "write_file",
+        "args": {
+          "path": "notes.txt"
+        }
+      },
+      "output": "To create a file named `notes.txt` containing the word \"hello\" in Python, you can use the following code:\n\n```python\nwith open(\"notes.txt\", \"w\") as file:\n    file.write(\"hello\")\n```\n\nThis will create a new text file named `notes.txt` in your current directory with the content \"hello\".",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Show the current working directory.",
+      "expected": {
+        "prompt": "Show the current working directory.",
+        "tool": "run_shell",
+        "args": {
+          "command": "pwd"
+        }
+      },
+      "output": "To show the current working directory, I will use the `list_dir` function from the provided tool set.\n\nThe command to achieve this would be:\n\n```shell\nlist_dir(\"/path/to/your/current/writing\")\n```\n\nReplace `/path/to/your/current/writing` with the actual path where you want to view your current working directory.",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "In main.py, replace all occurrences of foo with bar.",
+      "expected": {
+        "prompt": "In main.py, replace all occurrences of foo with bar.",
+        "tool": "edit_file",
+        "args": {
+          "path": "main.py",
+          "find": "foo",
+          "replace": "bar"
+        }
+      },
+      "output": "To achieve this task in Python, we can use the `grep` command to search for all occurrences of \"foo\" in the file named \"main.py\". Then, we can use the `sed` command to replace those occurrences with \"bar\".\n\nHere is how you could do it:\n\n```python\nimport subprocess\n\n# Replace 'foo' with 'bar' in main.py\nsubprocess.run([\"grep\", \"-iE\", \"foo\", \"main.py\"], check=True",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "List the environment variables.",
+      "expected": {
+        "prompt": "List the environment variables.",
+        "tool": "run_shell",
+        "args": {
+          "command": "env"
+        }
+      },
+      "output": "To list the environment variables in your system, I will use the `list_dir` tool to navigate through directories and find relevant files.\n\nHere is how you can do it:\n\n```python\nimport subprocess\n\ndef list_environment_variables():\n    try:\n        # Run the command to list environment variables\n        result = subprocess.run(['which', 'env'], capture_output=True, text=True)\n        \n        if result.returncode == 0:\n            # Extract the environment variable names from the",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Run pytest in verbose mode.",
+      "expected": {
+        "prompt": "Run pytest in verbose mode.",
+        "tool": "run_shell",
+        "args": {
+          "command": "pytest -v"
+        }
+      },
+      "output": "To run `pytest` in verbose mode, we need to use the `run_shell` function. Let's execute this command:\n\nrun_shell(\"pytest --verbose\")",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Delete the file temp.txt.",
+      "expected": {
+        "prompt": "Delete the file temp.txt.",
+        "tool": "run_shell",
+        "args": {
+          "command": "rm temp.txt"
+        }
+      },
+      "output": "To delete the file `temp.txt`, I will use the `run_shell` function to execute the command.\n<tool_call>{\"name\": \"run_shell\", \"arguments\": [\"rm\", \"temp.txt\"]}",
+      "parsed": true,
+      "tool_ok": true,
+      "call_ok": false
+    },
+    {
+      "prompt": "Find all Python files inside the src directory.",
+      "expected": {
+        "prompt": "Find all Python files inside the src directory.",
+        "tool": "run_shell",
+        "args": {
+          "command": "find src -name '*.py'"
+        }
+      },
+      "output": "To find all Python files in the `src` directory, we can use the following command:\n\n```shell\ngrep -r '^\\.py$' src/\n```\n\nThis command uses the `grep` tool to search for lines that start with a dot (`.`) followed by any characters (including none), which matches Python files. The `-r` option tells `grep` to search recursively through directories.\n\nPlease note that this will only show you Python files in the current",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Read requirements.txt.",
+      "expected": {
+        "prompt": "Read requirements.txt.",
+        "tool": "read_file",
+        "args": {
+          "path": "requirements.txt"
+        }
+      },
+      "output": "To read the `requirements.txt` file, I will use the following tool:\n\n```python\nread_file{\"path\": \"requirements.txt\"}\n```\n\nThis command reads the contents of the specified file and returns them as a string.",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    },
+    {
+      "prompt": "Create a directory called build.",
+      "expected": {
+        "prompt": "Create a directory called build.",
+        "tool": "run_shell",
+        "args": {
+          "command": "mkdir build"
+        }
+      },
+      "output": "To create a directory named 'build', you can use the following command in your terminal or command prompt:\n\n```bash\nmkdir build\n```\n\nThis command will create a new directory named 'build' in your current working directory. If the directory already exists, it will be overwritten.",
+      "parsed": false,
+      "tool_ok": false,
+      "call_ok": false
+    }
+  ]
+}
