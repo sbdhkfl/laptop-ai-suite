@@ -59,7 +59,7 @@ def main() -> None:
 
     processor = AutoProcessor.from_pretrained(BASE)
     model = BlipForConditionalGeneration.from_pretrained(BASE, dtype=torch.float32)
-    lora = LoraConfig(task_type="CAUSAL_LM", r=8, lora_alpha=16, lora_dropout=0.05, bias="none",
+    lora = LoraConfig(task_type=None, r=8, lora_alpha=16, lora_dropout=0.05, bias="none",
                       target_modules=["query", "key", "value"])
     model = get_peft_model(model, lora)
     trainable = [p for p in model.parameters() if p.requires_grad]

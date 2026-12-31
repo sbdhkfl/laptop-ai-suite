@@ -32,8 +32,8 @@ TASKS = {
         "base": "Qwen/Qwen2.5-0.5B-Instruct",
         "slug": "agentic-qwen-tiny",
         "max_len": 448,
-        "lr": 3e-4,
-        "steps": 36,
+        "lr": 5e-4,
+        "steps": 32,
         "prompts": [
             "List the files in this project and tell me what the README says.",
             "Find every TODO comment in the codebase and summarize where they are.",
@@ -103,24 +103,30 @@ def load_task_rows(task: str) -> list[dict]:
 
 
 def encode_chat(tokenizer, messages: list[dict], max_len: int):
+    """Tokenize a chat and supervise ALL assistant turns (tool calls + final answers).
+
+    Non-assistant turns (system/user/tool responses) are masked with -100. This matters for
+    multi-turn agentic trajectories where the earlier assistant turns contain <tool_call>.
+    """
     full_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
     full = tokenizer(full_text, add_special_tokens=False, truncation=True, max_length=max_len)
     input_ids = full["input_ids"]
-    labels = list(input_ids)
-    try:
-        prompt_text = tokenizer.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)
-        prompt_ids = tokenizer(prompt_text, add_special_tokens=False)["input_ids"]
-        n = 0
-        for a, b in zip(input_ids, prompt_ids):
-            if a != b:
-                break
-            n += 1
-        if n > 0:
-            labels[:n] = [-100] * n
-    except Exception:
-        # Fall back to masking all but the last assistant turn roughly by tokens
-        n = max(0, len(input_ids) // 2)
-        labels[:n] = [-100] * n
+    labels = [-100] * len(input_ids)
+    for i, msg in enumerate(messages):
+        if msg.get("role") != "assistant":
+            continue
+        try:
+            start_text = tokenizer.apply_chat_template(messages[:i], tokenize=False, add_generation_prompt=True)
+            end_text = tokenizer.apply_chat_template(messages[:i + 1], tokenize=False, add_generation_prompt=False)
+            s_ids = tokenizer(start_text, add_special_tokens=False)["input_ids"]
+            e_ids = tokenizer(end_text, add_special_tokens=False)["input_ids"]
+            if e_ids[:len(s_ids)] != s_ids:
+                continue
+            start, end = len(s_ids), min(len(e_ids), len(input_ids))
+            for j in range(start, end):
+                labels[j] = input_ids[j]
+        except Exception:
+            continue
     return input_ids, labels
 
 
@@ -199,9 +205,15 @@ def main() -> None:
 
     samples = []
     if not args.skip_generate:
+        from .data import AGENT_SYSTEM, CYBER_SYSTEM
         model.eval()
         for prompt in cfg["prompts"]:
-            msgs = [{"role": "user", "content": prompt}]
+            if args.task == "agentic":
+                msgs = [{"role": "system", "content": AGENT_SYSTEM}, {"role": "user", "content": prompt}]
+            elif args.task == "cyber":
+                msgs = [{"role": "system", "content": CYBER_SYSTEM}, {"role": "user", "content": prompt}]
+            else:
+                msgs = [{"role": "user", "content": prompt}]
             text = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
             enc = tokenizer(text, return_tensors="pt", add_special_tokens=False)
             with torch.no_grad():

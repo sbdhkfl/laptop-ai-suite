@@ -1,0 +1,10 @@
+{
+  "title": "Aegis agent harness + local web app",
+  "status": "done",
+  "note": "Published: https://github.com/sbdhkfl/aegis-agent-harness @ 1d3bc06 · 124 tests OK · launch with `aegis app`",
+  "repo": "https://github.com/sbdhkfl/aegis-agent-harness",
+  "commit": "1d3bc06e0a4011afff99dad531e01514f30551eb",
+  "version": "0.2.0",
+  "tests": "124 tests, OK (skipped=1)",
+  "launch": "aegis app"
+}

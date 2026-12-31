@@ -44,7 +44,7 @@ def main() -> None:
     print("unet params", n_params)
     noise_scheduler = DDPMScheduler(num_train_timesteps=1000, beta_schedule="squaredcos_cap_v2")
     opt = torch.optim.AdamW(unet.parameters(), lr=1e-3, weight_decay=1e-4)
-    epochs = 8
+    epochs = 3
     batch_size = 32
     t0 = time.time()
     losses = []

@@ -24,10 +24,17 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ds = load_dataset("sentence-transformers/all-nli", "pair", split="train[:2500]")
+    cols = set(ds.features)
     examples = []
     for row in ds:
-        if int(row["label"]) == 0 and str(row["premise"]).strip() and str(row["hypothesis"]).strip():
-            examples.append(InputExample(texts=[str(row["premise"]), str(row["hypothesis"])]))
+        if "anchor" in cols and "positive" in cols:
+            a, b = str(row["anchor"]).strip(), str(row["positive"]).strip()
+            ok = bool(a and b)
+        else:
+            a, b = str(row["premise"]).strip(), str(row["hypothesis"]).strip()
+            ok = int(row.get("label", 0)) == 0 and bool(a and b)
+        if ok:
+            examples.append(InputExample(texts=[a, b]))
     print("positive pairs", len(examples))
     rng = random.Random(42)
     rng.shuffle(examples)
@@ -68,9 +75,10 @@ def main() -> None:
     top1 = [int(np.argmax(row)) for row in sims]
     demo = [{"query": q, "best_passage": passages[i], "score": float(sims[j, i])} for j, (q, i) in enumerate(zip(queries, top1))]
     print("demo top1", top1)
-    metrics = {"base_model": BASE, "slug": SLUG, "dataset": "sentence-transformers/all-nli (pair, entailment)",
+    top1_acc = float(np.mean([i == j for j, i in enumerate(top1)]))
+    metrics = {"base_model": BASE, "slug": SLUG, "dataset": "sentence-transformers/all-nli (pair, anchor/positive)",
                "train_pairs": len(examples), "steps": step, "final_loss": losses_seen[-1],
-               "eval_top1": top1, "train_seconds": round(time.time() - t0, 1)}
+               "eval_top1": top1, "eval_top1_accuracy": top1_acc, "train_seconds": round(time.time() - t0, 1)}
     log_metrics(SLUG, metrics)
     (out_dir / "training_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (REPORTS / f"{SLUG}-samples.json").write_text(json.dumps(demo, indent=2), encoding="utf-8")

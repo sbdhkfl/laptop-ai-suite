@@ -1,0 +1,22 @@
+[
+  {
+    "query": "reset my password",
+    "best_passage": "I forgot my login credentials",
+    "score": 0.6796308755874634
+  },
+  {
+    "query": "my card was stolen",
+    "best_passage": "I need to block my credit card",
+    "score": 0.48964351415634155
+  },
+  {
+    "query": "transfer money to a friend",
+    "best_passage": "send funds to another person",
+    "score": 0.6566839814186096
+  },
+  {
+    "query": "what is the exchange rate",
+    "best_passage": "currency conversion rate",
+    "score": 0.6475779414176941
+  }
+]

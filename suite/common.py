@@ -18,7 +18,7 @@ MODEL_REPOS = {
     "code": "sbdhkfl/code-qwen-tiny",
     "math": "sbdhkfl/math-qwen-tiny",
     "tts": "sbdhkfl/tts-speecht5-tiny",
-    "vision": "sbdhkfl/vision-smolvlm-tiny",
+    "vision": "sbdhkfl/vision-blip-tiny",
     "diffusion": "sbdhkfl/image-tiny-diffusion",
     "router": "sbdhkfl/router-distilbert-tiny",
     "embed": "sbdhkfl/embed-minilm-tiny",

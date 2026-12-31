@@ -18,13 +18,32 @@ Every artifact is published under **[huggingface.co/sbdhkfl](https://huggingface
 | 1 | Defensive cybersecurity assistant | [`sbdhkfl/cyber-defensive-tiny`](https://huggingface.co/sbdhkfl/cyber-defensive-tiny) | Qwen2.5-0.5B-Instruct + LoRA (defensive-only, safety retained) | Adapter ~35 MB; runs on CPU |
 | 2 | Text-to-speech | [`sbdhkfl/tts-speecht5-tiny`](https://huggingface.co/sbdhkfl/tts-speecht5-tiny) | SpeechT5 (110M) fine-tuned + HiFi-GAN vocoder | ~500 MB fp32; CPU real-time-ish |
 | 3 | Vision-language captioning | [`sbdhkfl/vision-blip-tiny`](https://huggingface.co/sbdhkfl/vision-blip-tiny) | BLIP base (223M) + LoRA | Adapter ~5 MB + base; CPU |
-| 4 | Image generation | [`sbdhkfl/image-tiny-diffusion`](https://huggingface.co/sbdhkfl/image-tiny-diffusion) | Tiny UNet DDPM/DDIM trained from scratch on 32×32 CIFAR-10 | ~2M params; seconds on CPU |
+| 4 | Image generation | [`sbdhkfl/image-tiny-diffusion`](https://huggingface.co/sbdhkfl/image-tiny-diffusion) | Tiny UNet (702k params) DDPM/DDIM trained from scratch on 32×32 CIFAR-10 | 702k params; seconds on CPU |
 | 5 | Agentic tool-use | [`sbdhkfl/agentic-qwen-tiny`](https://huggingface.co/sbdhkfl/agentic-qwen-tiny) | Qwen2.5-0.5B-Instruct + LoRA on agentic trajectories only | Adapter ~35 MB; CPU |
 | 6 | Code completion | [`sbdhkfl/code-qwen-tiny`](https://huggingface.co/sbdhkfl/code-qwen-tiny) | Qwen2.5-Coder-0.5B-Instruct + LoRA | Adapter ~35 MB; CPU |
 | 7 | Intent / task router | [`sbdhkfl/router-distilbert-tiny`](https://huggingface.co/sbdhkfl/router-distilbert-tiny) | DistilBERT (66M) fine-tuned on Banking77 intents | ~260 MB; fast on CPU |
 | 8 | Text embeddings | [`sbdhkfl/embed-minilm-tiny`](https://huggingface.co/sbdhkfl/embed-minilm-tiny) | all-MiniLM-L6-v2 fine-tuned on NLI entailment pairs | ~90 MB; milliseconds on CPU |
 | 9 | Speech-to-text | [`sbdhkfl/whisper-tiny-stt`](https://huggingface.co/sbdhkfl/whisper-tiny-stt) | Whisper-tiny (39M) fine-tuned on LibriSpeech dummy | ~150 MB; CPU |
 | 10 | Math reasoning | [`sbdhkfl/math-qwen-tiny`](https://huggingface.co/sbdhkfl/math-qwen-tiny) | Qwen2.5-0.5B-Instruct + LoRA on GSM8K subset | Adapter ~35 MB; CPU |
+
+## Results at a glance
+
+Full report: [`reports/EVALUATION.md`](reports/EVALUATION.md), raw metrics [`reports/metrics.json`](reports/metrics.json), generated cards [`model_cards/`](model_cards/).
+
+| Model | Headline result |
+|---|---|
+| `router-distilbert-tiny` | **93.0%** intent accuracy (300-example Banking77 test split) |
+| `whisper-tiny-stt` | **4.76% normalized WER** on 4 held-out LibriSpeech dummy utterances |
+| `embed-minilm-tiny` | **4/4** top-1 on small domain retrieval demo; final loss 0.200 |
+| `code-qwen-tiny` | final loss 0.482; both shown samples produced correct Python |
+| `math-qwen-tiny` | final loss 0.089; solved shown GSM8K-style question step by step |
+| `agentic-qwen-tiny` | final loss 0.874; emits `<tool_call>{...}</tool_call>` after 32 agentic-only steps |
+| `cyber-defensive-tiny` | final loss 3.685; defensive answers, refusals retained (not abliterated) |
+| `tts-speecht5-tiny` | final loss 0.901; generated 7.26 s audio sample |
+| `vision-blip-tiny` | final loss 0.319; correct shape/colour/background, count sometimes off |
+| `image-tiny-diffusion` | final loss 0.107; 32×32 blurred samples from 702k-param UNet |
+
+Total pure CPU training time across all 10 models: roughly **60 minutes** on the laptop.
 
 ### Defensive-cyber scope
 
@@ -57,7 +76,7 @@ uv pip install --python .venv\Scripts\python.exe torch --index-url https://downl
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 .\.venv\Scripts\python.exe -m suite.train_sft --task cyber --steps 32
-.\.venv\Scripts\python.exe -m suite.train_sft --task agentic --steps 36
+.\.venv\Scripts\python.exe -m suite.train_sft --task agentic --steps 32
 .\.venv\Scripts\python.exe -m suite.train_sft --task code --steps 32
 .\.venv\Scripts\python.exe -m suite.train_sft --task math --steps 32
 .\.venv\Scripts\python.exe -m suite.train_classifier
@@ -79,6 +98,24 @@ All scripts default to CPU, fix random seeds, and log metrics to `reports/metric
 - Largest transformer used for fine-tuning: 0.5B parameters, loaded in fp32 (~2 GB RAM) with a ~9M-parameter LoRA adapter; measured peak process RAM stays well within 16 GB.
 - Diffusers sample model: ~2M params; batch-32 training on 32×32 images runs on CPU in a couple of minutes.
 - No cloud GPU, no paid API, no external training service was used.
+
+## Companion agent harness
+
+The agentic model (#5) pairs with **[Aegis](https://github.com/sbdhkfl/aegis-agent-harness)**, an original MIT-licensed agent harness **and local desktop-style web app** inspired by an architectural study of OpenCode 2.3.2 and DeepSeek Harness 0.3.0-rc.4 (read-only analysis; no proprietary source or prompts copied). Aegis v0.2.0 includes:
+
+- ReAct loop, workspace-sandboxed file/shell tools, parallel-safe tool batches, subagents, policies/approvals, context compaction, JSONL session persistence and an MCP client.
+- An offline-capable mock provider plus OpenAI-compatible SSE provider via env vars.
+- **`aegis app`** — a polished local browser app bound to `127.0.0.1`, with token auth, streaming chat, tool timeline, plan/context/session sidebar, mode selector, approval modal, session resume, and a mock demo that works with no API key. 124 tests pass (1 Windows symlink test skipped).
+
+```bash
+pip install git+https://github.com/sbdhkfl/aegis-agent-harness
+aegis app --mock          # opens the local app UI
+aegis run "Create hello.txt containing hello" --mock --mode auto-edit
+```
+
+## Storage footprint
+
+The entire project — workspace, generated weights, and local Hugging Face cache — was kept under **10 GB** during development, far below the 50 GB budget (`reports/storage_report.txt` records the final measurement). Published weights live on the Hub, so the GitHub repo stays tiny.
 
 ## Safety & licensing
 

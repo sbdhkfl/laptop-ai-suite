@@ -1,0 +1,10 @@
+[
+  {
+    "prompt": "A store sells pencils in packs of 6. If Maya buys 4 packs and gives 5 pencils away, how many pencils does she have?",
+    "response": "Maya has 4*6=<<4*6=24>>24 pencils.\nAfter giving away 5 pencils, she has 24-5=<<24-5=19>>19 pencils.\n\nFinal answer: 19"
+  },
+  {
+    "prompt": "Solve for x: 3x + 7 = 28.",
+    "response": "To solve the equation 3x + 7 = 28, subtract 7 from both sides of the equation to get rid of the constant term on the left side:\n3x + 7 - 7 = 28 - 7\n3x = 21\nNow divide both sides of the equation by 3 to isolate the variable x:\n3x / 3 = 21 / 3\nx = 7\nTherefore, the"
+  }
+]

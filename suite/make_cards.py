@@ -46,7 +46,7 @@ tok = AutoTokenizer.from_pretrained("sbdhkfl/agentic-qwen-tiny")
         "notes": [
             "Trained **only** on synthetic agentic tool-use trajectories (list/read/write/edit/grep/shell tools, error recovery, multi-step tasks).",
             "Expected output format: `<tool_call>{\"name\": ..., \"arguments\": {...}}</tool_call>`; tool output is fed back inside `<tool_response>...</tool_response>`.",
-            "Demo-scale: ~38 trajectories, 36 CPU LoRA steps. The adapter is a behaviour primer, not a complete agent runtime.",
+            "Demo-scale: 40 synthetic trajectories, 32 CPU LoRA steps (all assistant turns, including `<tool_call>` turns, are supervised). The adapter is a behaviour primer, not a complete agent runtime.",
         ],
     },
     "code": {
@@ -90,13 +90,15 @@ print(tok.decode(model.generate(ids, max_new_tokens=160)[0][ids.shape[1]:], skip
         "base_model": "microsoft/speecht5_tts",
         "tags": ["text-to-speech", "speecht5", "tts", "cpu-friendly", "tiny"],
         "usage": """```python
-import torch, soundfile as sf
+import io, zipfile, numpy as np, torch, soundfile as sf
+from huggingface_hub import hf_hub_download
 from transformers import SpeechT5Processor, SpeechT5ForTextToSpeech, SpeechT5HifiGan
-from datasets import load_dataset
 p = SpeechT5Processor.from_pretrained("sbdhkfl/tts-speecht5-tiny")
 m = SpeechT5ForTextToSpeech.from_pretrained("sbdhkfl/tts-speecht5-tiny")
 v = SpeechT5HifiGan.from_pretrained("microsoft/speecht5_hifigan")
-spk = torch.tensor(load_dataset("Matthijs/cmu-arctic-xvectors", split="validation")[7306]["xvector"]).unsqueeze(0)
+zp = hf_hub_download("Matthijs/cmu-arctic-xvectors", "spkrec-xvect.zip", repo_type="dataset")
+with zipfile.ZipFile(zp) as z:
+    spk = torch.tensor(np.load(io.BytesIO(z.read("spkrec-xvect/cmu_us_jmk_arctic-wav-arctic_a0219.npy")))).unsqueeze(0)
 ids = p(text="Hello from my laptop.", return_tensors="pt")["input_ids"]
 sf.write("out.wav", m.generate_speech(ids, spk, vocoder=v).numpy(), 16000)
 ```""",
@@ -139,7 +141,7 @@ img.save("sample.png")
         "slug": "router-distilbert-tiny", "title": "Router DistilBERT Tiny",
         "tagline": "Fast intent router (DistilBERT on Banking77)",
         "pipeline_tag": "text-classification", "library_name": "transformers", "license": "apache-2.0",
-        "base_model": "distilbert-base-uncased",
+        "base_model": "distilbert/distilbert-base-uncased",
         "tags": ["router", "intent-classification", "distilbert", "tiny", "cpu-friendly"],
         "usage": """```python
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -216,7 +218,10 @@ def main() -> None:
             f"license: {meta['license']}",
             f"library_name: {meta['library_name']}",
             f"pipeline_tag: {meta['pipeline_tag']}",
-            f"base_model: {meta['base_model']}",
+        ]
+        if "/" in meta["base_model"] and " " not in meta["base_model"]:
+            fm.append(f"base_model: {meta['base_model']}")
+        fm += [
             "tags:",
             *[f"  - {t}" for t in meta["tags"]],
             "---",
@@ -253,8 +258,12 @@ def main() -> None:
             "Training code, data generators, metrics, and evaluation samples live at https://github.com/sbdhkfl/laptop-ai-suite.",
             "",
         ]
-        (out_dir / "README.md").write_text("\n".join(fm + body), encoding="utf-8")
-        print("wrote", out_dir / "README.md")
+        card_text = "\n".join(fm + body)
+        (out_dir / "README.md").write_text(card_text, encoding="utf-8")
+        cards_dir = Path(__file__).resolve().parent.parent / "model_cards"
+        cards_dir.mkdir(exist_ok=True)
+        (cards_dir / f"{slug}.md").write_text(card_text, encoding="utf-8")
+        print("wrote", out_dir / "README.md", "and model_cards/" + slug + ".md")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+[
+  {
+    "prompt": "List the files in this project and tell me what the README says.",
+    "response": "<tool_call>{\"name\": \"list_dir\", \"arguments\": {\"path\": \".\"}}</tool_call>"
+  },
+  {
+    "prompt": "Find every TODO comment in the codebase and summarize where they are.",
+    "response": "<tool_call>{\"name\": \"grep\",\"arguments\":{\"pattern\":\"TODO.*\\\\b|TODO\\\\b*\\\\b|TODO.*\\\\b|TODO\\\\b*\\\\b\",\"path\":\"/\"},\"summary\":\"found TODOs in 25 lines of code: \\n\\n\\tTODO: Add docstring for new function.\\n\\n\\tTODO: Fix typos.\\n\\n\\tTODO: Add unit tests.\"}}</tool_call>"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "prompt": "Write a Python function that returns the sum of the squares of the first n positive integers.\n```python\ndef sum_squares(n: int) -> int:\n```",
+    "response": "return sum(i**2 for i in range(1, n + 1))"
+  },
+  {
+    "prompt": "Write a Python function that merges two sorted lists into one sorted list.",
+    "response": "return sorted(list(a) + list(b))"
+  }
+]

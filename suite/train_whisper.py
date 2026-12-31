@@ -68,12 +68,12 @@ def main() -> None:
     losses = []
     for step in range(steps):
         row = train_rows[step % len(train_rows)]
-        batch = processor(audio=row["audio"], sampling_rate=row["sampling_rate"], text=row["text"],
-                          return_tensors="pt", padding="max_length", max_length=64, truncation=True)
-        labels = batch["labels"].clone()
-        labels[labels == processor.tokenizer.pad_token_id] = -100
+        feats = processor.feature_extractor(row["audio"], sampling_rate=row["sampling_rate"],
+                                            return_tensors="pt").input_features
+        labels = processor.tokenizer(row["text"], return_tensors="pt", truncation=True,
+                                     max_length=64).input_ids
         opt.zero_grad(set_to_none=True)
-        out = model(input_features=batch["input_features"], labels=labels)
+        out = model(input_features=feats, labels=labels)
         out.loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -95,7 +95,13 @@ def main() -> None:
             hyps.append(hyp)
             samples.append({"reference": ref, "prediction": hyp})
             print(f"[{SLUG}] ref={ref!r} hyp={hyp!r}")
-    wer = float(jiwer.wer(refs, hyps)) if refs else 1.0
+    # LibriSpeech references are uppercase without punctuation, so normalise both sides for WER.
+    import re
+
+    def _norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9' ]+", "", s.lower()).strip()
+
+    wer = float(jiwer.wer([_norm(r) for r in refs], [_norm(h) for h in hyps])) if refs else 1.0
     print(f"[{SLUG}] WER={wer:.3f} in {time.time()-t0:.1f}s")
 
     model.save_pretrained(out_dir)

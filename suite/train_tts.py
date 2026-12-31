@@ -1,9 +1,11 @@
 """Fine-tune SpeechT5 (TTS) on the public LibriSpeech dummy set, CPU-friendly."""
 from __future__ import annotations
 
+import io
 import json
 import random
 import time
+import zipfile
 
 from .common import OUT, REPORTS, log_metrics, seed_everything, set_cpu_threads
 from .train_whisper import load_asr_rows
@@ -12,13 +14,25 @@ BASE = "microsoft/speecht5_tts"
 VOCODER = "microsoft/speecht5_hifigan"
 SLUG = "tts-speecht5-tiny"
 PROMPT = "Hello from the tiny laptop text to speech model. I run on a CPU and fit in low memory."
+XSPEAKER = "spkrec-xvect/cmu_us_jmk_arctic-wav-arctic_a0219.npy"
+
+
+def load_speaker_embedding():
+    """Load one 512-d CMU ARCTIC x-vector without relying on the legacy dataset script."""
+    import numpy as np
+    import torch
+    from huggingface_hub import hf_hub_download
+
+    zp = hf_hub_download("Matthijs/cmu-arctic-xvectors", "spkrec-xvect.zip", repo_type="dataset")
+    with zipfile.ZipFile(zp) as z:
+        arr = np.load(io.BytesIO(z.read(XSPEAKER)))
+    return torch.tensor(arr, dtype=torch.float32).unsqueeze(0)
 
 
 def main() -> None:
     import numpy as np
     import soundfile as sf
     import torch
-    from datasets import load_dataset
     from transformers import SpeechT5ForTextToSpeech, SpeechT5HifiGan, SpeechT5Processor
 
     seed_everything(42)
@@ -36,9 +50,8 @@ def main() -> None:
     if processor.tokenizer.pad_token is None and processor.tokenizer.eos_token is not None:
         processor.tokenizer.pad_token = processor.tokenizer.eos_token
     model = SpeechT5ForTextToSpeech.from_pretrained(BASE, dtype=torch.float32)
-    # speaker embedding from CMU ARCTIC x-vectors (speaker 7306)
-    xv_ds = load_dataset("Matthijs/cmu-arctic-xvectors", split="validation")
-    speaker_embeddings = torch.tensor(xv_ds[7306]["xvector"], dtype=torch.float32).unsqueeze(0)
+    # speaker embedding from a CMU ARCTIC x-vector archive entry (speaker jmk)
+    speaker_embeddings = load_speaker_embedding()
 
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
@@ -47,19 +60,18 @@ def main() -> None:
     losses = []
     for step in range(steps):
         row = rows[step % len(rows)]
-        try:
-            batch = processor(text=row["text"], audios=row["audio"], sampling_rate=row["sampling_rate"],
-                              return_tensors="pt", padding=True, max_length=128, truncation=True)
-        except TypeError:
-            batch = processor(text=row["text"], audio=row["audio"], sampling_rate=row["sampling_rate"],
-                              return_tensors="pt", padding=True, max_length=128, truncation=True)
-        labels = batch["labels"].clone()
-        pad_id = processor.tokenizer.pad_token_id
-        if pad_id is not None:
-            labels[labels == pad_id] = -100
-        values = batch.get("input_values") if "input_values" in batch else batch.get("audio_values")
+        # SpeechT5 TTS: text is the encoder input, audio_target produces mel-spectrogram labels.
+        batch = processor(text=row["text"], audio_target=row["audio"], sampling_rate=row["sampling_rate"],
+                          return_tensors="pt")
+        labels = batch["labels"]
+        # SpeechT5's postnet reduces frames by reduction_factor, so crop to an even frame count (and cap length).
+        rf = int(getattr(model.config, "reduction_factor", 2))
+        frames = min(labels.shape[1], 256)
+        frames -= frames % rf
+        labels = labels[:, :frames, :].contiguous()
         opt.zero_grad(set_to_none=True)
-        out = model(input_values=values, labels=labels, speaker_embeddings=speaker_embeddings)
+        out = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"],
+                    labels=labels, speaker_embeddings=speaker_embeddings)
         out.loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -82,7 +94,7 @@ def main() -> None:
     model.save_pretrained(out_dir)
     processor.save_pretrained(out_dir)
     metrics = {"base_model": BASE, "vocoder": VOCODER, "slug": SLUG,
-               "dataset": "hf-internal-testing/librispeech_asr_dummy + Matthijs/cmu-arctic-xvectors[7306]",
+               "dataset": "hf-internal-testing/librispeech_asr_dummy + Matthijs/cmu-arctic-xvectors (jmk x-vector)",
                "train_rows": len(rows), "steps": steps, "final_loss": losses[-1],
                "sample_seconds": round(dur, 2), "train_seconds": round(time.time() - t0, 1)}
     log_metrics(SLUG, metrics)

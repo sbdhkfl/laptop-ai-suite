@@ -1,0 +1,18 @@
+[
+  {
+    "reference": "a picture of three red triangles on a black background",
+    "prediction": "a picture of two red triangles on a black background"
+  },
+  {
+    "reference": "a picture of three red squares on a white background",
+    "prediction": "a picture of two red squares on a white background"
+  },
+  {
+    "reference": "a picture of one yellow triangle on a gray background",
+    "prediction": "a picture of two yellow triangles on a gray background"
+  },
+  {
+    "reference": "a picture of two red triangles on a black background",
+    "prediction": "a picture of two red triangles on a black background"
+  }
+]

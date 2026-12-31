@@ -1,0 +1,152 @@
+{
+  "cyber": {
+    "repo_id": "sbdhkfl/cyber-defensive-tiny",
+    "url": "https://huggingface.co/sbdhkfl/cyber-defensive-tiny",
+    "seconds": 16.0,
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "chat_template.jinja",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "vision": {
+    "repo_id": "sbdhkfl/vision-blip-tiny",
+    "url": "https://huggingface.co/sbdhkfl/vision-blip-tiny",
+    "seconds": 2.0,
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "eval-0.png",
+      "eval-1.png",
+      "eval-2.png",
+      "eval-3.png",
+      "processor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "whisper": {
+    "repo_id": "sbdhkfl/whisper-tiny-stt",
+    "url": "https://huggingface.co/sbdhkfl/whisper-tiny-stt",
+    "seconds": 15.4,
+    "files": [
+      "README.md",
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "processor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "router": {
+    "repo_id": "sbdhkfl/router-distilbert-tiny",
+    "url": "https://huggingface.co/sbdhkfl/router-distilbert-tiny",
+    "seconds": 1.4,
+    "files": [
+      "README.md",
+      "config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "embed": {
+    "repo_id": "sbdhkfl/embed-minilm-tiny",
+    "url": "https://huggingface.co/sbdhkfl/embed-minilm-tiny",
+    "seconds": 11.3,
+    "files": [
+      "1_Pooling",
+      "2_Normalize",
+      "README.md",
+      "config.json",
+      "config_sentence_transformers.json",
+      "model.safetensors",
+      "modules.json",
+      "sentence_bert_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "tts": {
+    "repo_id": "sbdhkfl/tts-speecht5-tiny",
+    "url": "https://huggingface.co/sbdhkfl/tts-speecht5-tiny",
+    "seconds": 38.0,
+    "files": [
+      "README.md",
+      "added_tokens.json",
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "processor_config.json",
+      "sample.wav",
+      "spm_char.model",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "diffusion": {
+    "repo_id": "sbdhkfl/image-tiny-diffusion",
+    "url": "https://huggingface.co/sbdhkfl/image-tiny-diffusion",
+    "seconds": 1.1,
+    "files": [
+      "README.md",
+      "model_index.json",
+      "samples.png",
+      "scheduler",
+      "training_metrics.json",
+      "unet"
+    ]
+  },
+  "code": {
+    "repo_id": "sbdhkfl/code-qwen-tiny",
+    "url": "https://huggingface.co/sbdhkfl/code-qwen-tiny",
+    "seconds": 5.7,
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "chat_template.jinja",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "math": {
+    "repo_id": "sbdhkfl/math-qwen-tiny",
+    "url": "https://huggingface.co/sbdhkfl/math-qwen-tiny",
+    "seconds": 7.4,
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "chat_template.jinja",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  },
+  "agentic": {
+    "repo_id": "sbdhkfl/agentic-qwen-tiny",
+    "url": "https://huggingface.co/sbdhkfl/agentic-qwen-tiny",
+    "seconds": 4.4,
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "chat_template.jinja",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "training_metrics.json"
+    ]
+  }
+}

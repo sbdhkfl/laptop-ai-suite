@@ -6,4 +6,7 @@ cache/
 .env
 outputs/
 *.wav
-*.png
+reports/*.log
+reports/*.pid
+reports/progress-server.*
+reports/cloudflared*
